@@ -1,0 +1,40 @@
+{
+  "name": "platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "check-types": "turbo run check-types",
+    "dev:web": "turbo run dev -F web --",
+    "dev:server": "turbo run dev -F server --",
+    "db:push": "turbo run db:push -F @platform/db --",
+    "db:studio": "turbo run db:studio -F @platform/db --",
+    "db:generate": "turbo run db:generate -F @platform/db --",
+    "db:migrate": "turbo run db:migrate -F @platform/db --",
+    "db:start": "turbo run db:start -F @platform/db --",
+    "db:watch": "turbo run db:watch -F @platform/db --",
+    "db:stop": "turbo run db:stop -F @platform/db --",
+    "db:down": "turbo run db:down -F @platform/db --",
+    "env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./packages/db/",
+    "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./packages/db/",
+    "auth:generate": "cd apps/server && pnpm run auth:generate",
+    "check": "biome check --write ."
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.7",
+    "@platform/config": "workspace:*",
+    "@types/node": "catalog:",
+    "turbo": "^2.11.11",
+    "typescript": "catalog:",
+    "varlock": "catalog:"
+  },
+  "packageManager": "pnpm@12.18.0"
+}
